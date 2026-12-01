@@ -40,6 +40,13 @@ a backup — and “it didn’t run” is as bad as “it crashed.”
   option); use the form on the platform’s crons docs page that sends it.
   **A check-in for a slug that has no monitor and carries no config is dropped**, so
   config-less check-ins only work for a monitor someone already created in Sentry.
+- **If the project uses a scheduler, look for its integration first.** Many SDKs can
+  monitor every scheduled job with one option and send each job’s schedule as its
+  monitor config: Celery beat, RQ, arq, Huey, Laravel’s scheduler, Spring `@Scheduled`,
+  Quartz, Hangfire, Quartz.NET, NestJS `@Cron`, `node-cron`, `cron`, `node-schedule`,
+  Sidekiq-Cron, sidekiq-scheduler, rufus-scheduler, and Solid Queue among them.
+  These options are usually **off by default**, so turn them on as the platform’s crons
+  docs page shows. Wrap jobs one at a time only when no integration covers the scheduler.
 - **Check-ins are code** (SDK-side).
   Paths: the SDK **`withMonitor` / decorator** wrapper with the monitor config (cleanest
   when an SDK is present — sends both start and outcome), an **HTTP check-in** (any
