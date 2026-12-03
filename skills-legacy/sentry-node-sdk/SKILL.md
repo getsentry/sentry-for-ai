@@ -730,7 +730,7 @@ Metrics collected: same as Node.js except no event loop delay percentiles (unava
 |--------|------|---------|-------|
 | `dsn` | `string` | — | Required. Also from `SENTRY_DSN` env var |
 | `tracesSampleRate` | `number` | — | 0–1; required to enable tracing; **do not set when using OTLP path** |
-| `dataCollection` | `object` | conservative unless set | Fine-grained control over auto-collected categories (`userInfo`, `cookies`, `httpHeaders`, `httpBodies`, `queryParams`, `genAI`). When omitted, the SDK falls back to `sendDefaultPii` (default `false`). Passing the object — even `{}` — flips unset categories to their permissive defaults; opt out per category. |
+| `dataCollection` | `object` | collects broadly unless set (v11+) | Fine-grained control over auto-collected categories (`userInfo`, `cookies`, `httpHeaders`, `httpBodies`, `urlQueryParams`, `genAI`). In SDK v11+, `sendDefaultPii` is removed and omitting `dataCollection` collects user info, cookies, headers, request and response bodies, GenAI inputs and outputs, and database query data; set a category to `false` to opt out. In 10.x, omitting it falls back to `sendDefaultPii` (default `false`). |
 | `includeLocalVariables` | `boolean` | `false` | Add local variable values to stack frames (Node.js) |
 | `enableLogs` | `boolean` | `false` | Enable Sentry Logs product (v9.41.0+) |
 | `environment` | `string` | `"production"` | Also from `SENTRY_ENVIRONMENT` env var |

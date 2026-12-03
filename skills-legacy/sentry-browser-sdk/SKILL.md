@@ -536,7 +536,7 @@ For each feature: `Read ${SKILL_ROOT}/references/<feature>.md`, follow steps exa
 | `dsn` | `string` | — | **Required.** SDK disabled when empty |
 | `environment` | `string` | `"production"` | e.g., `"staging"`, `"development"` |
 | `release` | `string` | — | e.g., `"my-app@1.0.0"` or git SHA — links errors to releases |
-| `sendDefaultPii` | `boolean` | `false` | Includes IP addresses and request headers. **Will be deprecated in v11** — use `dataCollection` instead |
+| `sendDefaultPii` | `boolean` | `false` | Includes IP addresses and request headers. **Removed in v11** — use `dataCollection` instead |
 | `dataCollection` | `object` | — | Fine-grained control over collected data (v10.54+). See table below |
 | `tracesSampleRate` | `number` | — | 0–1; `1.0` in dev, `0.1–0.2` in prod |
 | `tracesSampler` | `function` | — | Per-transaction sampling; overrides rate |
@@ -562,7 +562,7 @@ For each feature: `Read ${SKILL_ROOT}/references/<feature>.md`, follow steps exa
 
 ### `dataCollection` Option (v10.54+)
 
-Fine-grained control over what data the SDK collects. Replaces the simple `sendDefaultPii` boolean with granular settings. When omitted, falls back to `sendDefaultPii` for backwards compatibility.
+Fine-grained control over what data the SDK collects. Replaces the simple `sendDefaultPii` boolean with granular settings. In SDK v11+, `sendDefaultPii` is removed and omitting `dataCollection` collects user info, cookies, headers, request and response bodies, and GenAI inputs and outputs by default; set a category to `false` to opt out. In 10.x, omitting it falls back to `sendDefaultPii`.
 
 | Field | Type | Default | Notes |
 |-------|------|---------|-------|
