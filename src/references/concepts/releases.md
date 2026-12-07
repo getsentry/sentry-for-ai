@@ -25,8 +25,8 @@ release-scoped regression and health, just not the culprit commit.
 1. **The `release` (and `environment`) tag on events** — set in the SDK `init` (or
    `SENTRY_RELEASE`). Without it every event is “unknown release” and regression/health
    features can’t work.
-2. **The release object + commits + deploy, created in CI** — via `sentry-cli` or the
-   GitHub Action. **Associating commits is what powers suspect commits**, and that
+2. **The release object + commits + deploy, created in CI** — via the `sentry` CLI or
+   the GitHub Action. **Associating commits is what powers suspect commits**, and that
    association needs a **source-control integration** (GitHub/GitLab) connected in
    Sentry’s UI (an OAuth step the agent can’t do).
    The **release name must match** between the SDK tag and the CI-created release, or

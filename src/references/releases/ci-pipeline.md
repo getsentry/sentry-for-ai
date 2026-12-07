@@ -41,7 +41,7 @@ If the project already builds with `@sentry/webpack-plugin`, `@sentry/vite-plugi
 `@sentry/rollup-plugin`, `@sentry/esbuild-plugin`, or a framework SDK that wraps one
 (`@sentry/nextjs`, `@sentry/sveltekit`, `@sentry/react-router`,
 `@sentry/tanstackstart-react`, `@sentry/nuxt`), **most of this is already happening.**
-Do not add a parallel `sentry-cli` pipeline next to it — you’ll get two releases
+Do not add a parallel `sentry` CLI pipeline next to it — you’ll get two releases
 fighting over the same name.
 Configure the plugin instead:
 
@@ -110,59 +110,70 @@ Wire `SENTRY_RELEASE=${{ github.sha }}` into the build step if you rely on that 
 
 Self-hosted Sentry also needs `SENTRY_URL`.
 
-## Path C — `sentry-cli`, any CI
+## Path C — the `sentry` CLI, any CI
 
 The explicit form.
 Use it for CI providers without an integration, for mobile builds, and
 whenever you need to see each step:
 
 ```bash
+npm install -g sentry             # or: brew install getsentry/tools/sentry
+
 export SENTRY_AUTH_TOKEN=...      # from CI secrets
 export SENTRY_ORG=my-org
 export SENTRY_PROJECT=my-project
 
-VERSION=$(sentry-cli releases propose-version)   # or your own version string
+VERSION=$(sentry release propose-version)   # or your own version string
 
-sentry-cli releases new "$VERSION"
+sentry release create "$VERSION"
 
 # ... build, and upload source maps / debug files for this build ...
 
-sentry-cli releases set-commits "$VERSION" --auto
-sentry-cli releases finalize "$VERSION"
+sentry release set-commits "$VERSION" --auto
+sentry release finalize "$VERSION"
 
 # ... deploy ...
 
-sentry-cli deploys new --release "$VERSION" -e production
+sentry release deploy "$VERSION" production
 ```
+
+This is the v4 CLI, `sentry`. Every current install channel gives you that command, not
+`sentry-cli`. Auth and the Sentry URL come from the environment (`SENTRY_AUTH_TOKEN`,
+and `SENTRY_URL` for self-hosted), because v4 has no `--auth-token` or `--url` global
+flag. A pipeline that must stay on v3 has to pin it (`npm install -g @sentry/cli@3`,
+`brew install getsentry/tools/sentry-cli@3`) and keep the v3 command names.
 
 Notes on the individual steps:
 
-- **`new`** takes multiple projects when a release spans them:
-  `-p project1 -p project2`. Remember releases are org-global — prefix the version
+- **`create`** takes multiple projects when a release spans them:
+  `--project project1,project2`. Remember releases are org-global — prefix the version
   accordingly.
-- **`--finalize`** on `new` collapses steps 1 and 5 if you don’t need the window in
+- **`--finalize`** on `create` collapses steps 1 and 5 if you don’t need the window in
   between. Finalizing separately, at deploy time, is more accurate: the finalize
   timestamp is what “the next release” means when resolving issues, and it’s the base
   release for `--auto` commit association.
 - **`set-commits --auto`** discovers the repo from the working directory and associates
   everything between the previous release’s head commit and the current `HEAD`. With no
-  SCM integration installed it falls back to the local git tree (the last 10–20 commits
-  on a first release, tunable with `--initial-depth`); `--local` makes that fallback the
-  explicit default.
+  SCM integration installed, or no Sentry repository matching the checkout, it warns and
+  falls back to the local git history (the last 20 commits on a first release, tunable
+  with `--initial-depth`); `--local` reads local history only.
 - When the build can’t reach the repo, name the commits: `--commit "owner/repo@<sha>"`,
-  repeated per repo, or a range `--commit "owner/repo@<prev>..<current>"`. The repo name
-  must match what it’s called in Sentry — `sentry-cli repos list` prints the valid
+  comma-separated per repo, or a range `--commit "owner/repo@<prev>..<current>"`. The
+  repo name must match what it’s called in Sentry — `sentry repo list` prints the valid
   names.
-- **`--ignore-missing`** rescues `set-commits` when a commit from the previous release
-  no longer exists (amend, rebase, squash-merge, force-push).
-  It falls back to the default commit count instead of failing the build.
-- **`deploys new`** accepts `-t <seconds>` to record how long the deploy took, and
-  `deploys list --release "$VERSION"` to read them back.
+- **When a commit from the previous release no longer exists** (amend, rebase,
+  squash-merge, force-push), `--auto` fails.
+  v4 has no `--ignore-missing`; use `--local`, which reads the last `--initial-depth`
+  commits when the previous release’s commit isn’t in the local history, or
+  `--from <previous-tag>` to name the range yourself.
+- **`deploy`** takes the environment (and an optional deploy name) as positional
+  arguments, accepts `--time <seconds>` to record how long the deploy took, and
+  `sentry release deploys "$VERSION"` reads them back.
   Deploys can’t be deleted.
 
 ### Sending commit metadata without the CLI
 
-When the deploy environment can’t run `sentry-cli` at all, POST the commits with the
+When the deploy environment can’t run the `sentry` CLI at all, POST the commits with the
 release. This is also the path for orgs that won’t connect an SCM integration:
 
 ```bash

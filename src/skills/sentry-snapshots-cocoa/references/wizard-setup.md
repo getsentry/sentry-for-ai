@@ -103,7 +103,7 @@ https://github.com/getsentry/SnapshotPreviews
 2. Add or verify one hosted XCTest class importing `SnapshottingTests` and inheriting
    from `SnapshotTest`.
 3. Export images with `TEST_RUNNER_SNAPSHOTS_EXPORT_DIR` and `xcodebuild test`.
-4. Upload with `sentry-cli snapshots upload`.
+4. Upload with `sentry snapshots upload`.
 
 ```bash
 TEST_RUNNER_SNAPSHOTS_EXPORT_DIR="$PWD/snapshot-images" \
@@ -113,7 +113,7 @@ xcodebuild test \
   -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
   -only-testing:MyAppTests/MyAppSnapshotTest
 
-sentry-cli snapshots upload "$PWD/snapshot-images" \
+sentry snapshots upload "$PWD/snapshot-images" \
   --org your-org \
   --project your-ios-project \
   --app-id com.example.MyApp
@@ -130,7 +130,7 @@ npx @sentry/wizard@latest -i appleSnapshots --xcode-project-dir <path-to-xcode-p
 ## Rules
 
 - `--app-id` is a stable app identifier/bundle id, not the Sentry project slug.
-- Use `sentry-cli snapshots upload`, not deprecated `sentry-cli build snapshots`.
+- Use `sentry snapshots upload`, not the v3 `sentry-cli build snapshots`.
 - SnapshotPreviews test-runner environment variables use the `TEST_RUNNER_` prefix so
   values are forwarded into the app/test process.
 - Base branch uploads the full set.

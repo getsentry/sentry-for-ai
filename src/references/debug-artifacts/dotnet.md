@@ -37,15 +37,15 @@ The wider property block — release creation and commit association — lives i
 as ordinary SDK config.
 This file covers the upload itself.
 
-## Path B — sentry-cli directly
+## Path B — the `sentry` CLI directly
 
 For a publish pipeline that doesn’t run the Sentry MSBuild targets:
 
 ```bash
-sentry-cli debug-files upload --include-sources <path-to-build-output>
+sentry debug-files upload --include-sources <path-to-build-output>
 ```
 
-Same command as every other native platform — to sentry-cli a PDB is just another
+Same command as every other native platform — to the CLI a PDB is just another
 debug-file format.
 
 ## Auth
@@ -54,7 +54,8 @@ Don’t inline the token in the project file.
 `SentryAuthToken` exists as an MSBuild property but is discouraged for exactly that
 reason.
 
-- **Workstation:** `sentry-cli login` stores credentials in `~/.sentryclirc`.
+- **Workstation:** `sentry auth login` signs in the `sentry` CLI. The `sentry-cli` that
+  the NuGet package bundles reads `~/.sentryclirc` or `SENTRY_AUTH_TOKEN` instead.
 - **CI:** set `SENTRY_AUTH_TOKEN` from the platform’s secret store.
 - **Docker:** BuildKit’s `--secret`, so the token never persists into an image layer.
 

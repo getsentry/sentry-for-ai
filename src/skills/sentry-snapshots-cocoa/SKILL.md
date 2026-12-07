@@ -91,7 +91,7 @@ Resolve routing in this order; setup is the primary path and CI is optional foll
 | --- | --- |
 | First-party SnapshotPreviews setup, disambiguation, or manual fallback | `references/wizard-setup.md` |
 | SnapshotPreviews metadata, rendering preferences, selective rendering, or SnapshotPreviews-specific troubleshooting | `references/snapshot-previews.md` |
-| Upload any generated snapshot images to Sentry with Fastlane, `sentry-cli`, manifests, CI notes, or upload troubleshooting | `references/snapshots.md` |
+| Upload any generated snapshot images to Sentry with Fastlane, the `sentry` CLI, manifests, CI notes, or upload troubleshooting | `references/snapshots.md` |
 | One-destination GitHub Actions workflow | `references/github-actions-simple.md` |
 | Multi-destination/fan-out GitHub Actions workflow | `references/github-actions-fanout.md` |
 | Point-Free `swift-snapshot-testing` GitHub Actions workflow | `references/github-actions-swift-snapshot-testing.md` |

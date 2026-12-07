@@ -47,15 +47,21 @@ Interactive, so the **user** runs it.
 It handles login, org/project selection, the Gradle plugin, the DSN, and ProGuard/R8
 mapping upload.
 
-## Path C — manual `sentry-cli`
+## Path C — manual `sentry proguard upload`
 
 For builds the plugin can’t be added to.
 The mapping file is produced by R8 at `app/build/outputs/mapping/<variant>/mapping.txt`,
 and it must be uploaded with the **UUID that the app reports**, so the plugin path is
 strongly preferred — doing this by hand means managing that UUID in
 `AndroidManifest.xml` yourself and keeping it in sync with each upload.
-Reach for it only when Gradle-plugin adoption is genuinely blocked, and read the current
-sentry-cli docs for the exact `debug-files upload` invocation for mappings.
+Reach for it only when Gradle-plugin adoption is genuinely blocked:
+
+```bash
+sentry proguard upload app/build/outputs/mapping/release/mapping.txt
+```
+
+It prints the UUID each mapping was uploaded under; `--write-properties <file>` also
+writes it to a Java properties file as `io.sentry.ProguardUuids`.
 
 ## Traps
 

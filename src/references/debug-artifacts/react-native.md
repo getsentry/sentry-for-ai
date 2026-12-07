@@ -45,7 +45,7 @@ skip the other if a project layout is unusual.
 When the build hooks can’t be used:
 
 ```bash
-npx sentry-cli sourcemaps upload \
+npx sentry@4 sourcemap upload \
   --org YOUR_ORG \
   --project YOUR_PROJECT \
   --release "my-app@1.0.0+1" \

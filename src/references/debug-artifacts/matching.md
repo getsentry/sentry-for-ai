@@ -37,14 +37,14 @@ Which identifier depends on the platform:
 
 | Platform | Identifier | What goes wrong |
 | --- | --- | --- |
-| JavaScript (modern) | **Debug ID** injected into both the minified file and its map | `sourcemaps upload` ran without `sourcemaps inject`, so there’s no Debug ID to match on and it silently falls back to legacy matching |
+| JavaScript (modern) | **Debug ID** injected into both the minified file and its map | `sourcemap upload` ran without `sourcemap inject`, so there’s no Debug ID to match on and it silently falls back to legacy matching |
 | JavaScript (legacy) | `release` + `dist` + file path | The `release` in `Sentry.init()` doesn’t equal the release the artifacts were uploaded under; or paths don’t line up with the URLs frames report |
 | Apple | dSYM **UUID** | dSYM belongs to a different compile of the binary |
 | Android | mapping **UUID** | Manual upload with a UUID that doesn’t match the one in `AndroidManifest.xml` |
 | React Native (manual upload) | `release` as `packageName@version+build` | Hand-written `--release` differs from what the SDK reports at runtime |
 
-**Fix for JS:** add `sentry-cli sourcemaps inject` before `upload`, or use the bundler
-plugin — Debug IDs remove this entire class of problem.
+**Fix for JS:** add `sentry sourcemap inject` before `upload`, or use the bundler plugin
+— Debug IDs remove this entire class of problem.
 Only fall back to aligning `release`/`dist` if Debug IDs genuinely aren’t available.
 **Fix for native:** re-upload the artifacts from the archive that shipped.
 
@@ -61,8 +61,8 @@ points at another, produces uploads that succeed into the wrong place.
 The **event’s debug-images / processing-errors information in Sentry** — not the build
 log — tells you whether Sentry looked for an artifact and whether it found one.
 A green upload step plus an unreadable frame means matching, every time.
-For native, `sentry-cli debug-files` can confirm what Sentry holds for a given UUID
-before you rebuild anything.
+For native, `sentry debug-files check <file>` prints the debug ID of the file you have,
+to compare against the one the event asked for before you rebuild anything.
 
 ## If all four check out
 

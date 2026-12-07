@@ -45,7 +45,7 @@ questions:
   Both are **catalog tools** and usually aren’t exposed directly — reach them via
   `search_sentry_tools` / `execute_sentry_tool`. Also grep the repo for what is already
   wired: a Sentry bundler plugin in the build config, `getsentry/action-release` in a
-  workflow, `sentry-cli releases` in a deploy script.
+  workflow, `sentry release` (or v3 `sentry-cli releases`) in a deploy script.
 
 The two answers are what the diagnosis table keys off, and the interesting cases are the
 mismatches: a release object with commits but **zero** events under its name is the
@@ -105,7 +105,7 @@ CI wiring. Adapting
    that the `release` value in its **Tags** section **exactly matches** the created
    release. This is the check that catches the mismatch failure.
 3. Confirm the release has commits and a deploy attached — `get_release_details` for
-   that version (or `sentry-cli deploys list --release "$VERSION"` from the terminal).
+   that version (or `sentry release deploys "$VERSION"` from the terminal).
 4. Confirm an issue from that release shows a suspect commit — or name precisely which
    prerequisite is still outstanding.
 

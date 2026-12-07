@@ -29,16 +29,16 @@ that’s easy to get wrong by hand.
 Add a Run Script phase after the compile/archive steps:
 
 ```bash
-sentry-cli debug-files upload --include-sources "$DWARF_DSYM_FOLDER_PATH"
+sentry debug-files upload --include-sources "$DWARF_DSYM_FOLDER_PATH"
 ```
 
 - `$DWARF_DSYM_FOLDER_PATH` is provided by Xcode and points at the dSYMs for this build.
 - `--include-sources` bundles source snippets so Sentry can show code context next to
   native frames. Omit it if your source can’t leave the build machine.
+- `sentry` is the v4 CLI (`brew install getsentry/tools/sentry`).
 - Supply `SENTRY_ORG`, `SENTRY_PROJECT`, and `SENTRY_AUTH_TOKEN` to the phase’s
-  environment (or a gitignored `sentry.properties`).
-- Add `--force-foreground` while debugging the phase — the upload otherwise backgrounds
-  itself and its output can be lost from the build log.
+  environment. The v4 CLI does not read `sentry.properties`; a gitignored `.sentryclirc`
+  works too.
 
 For the phase’s input file list, the per-executable dSYM path is:
 
@@ -66,7 +66,7 @@ Self-hosted Sentry: export `SENTRY_URL`, or pass `url:` to the Fastlane action.
 When Apple processes the build (or the shipped dSYMs were never uploaded), fetch them
 and upload separately.
 Fastlane’s `download_dsyms` handles the fetch; then run the same
-`sentry-cli debug-files upload` against the downloaded path.
+`sentry debug-files upload` against the downloaded path.
 
 Uploading alone does not change the crash you’re already looking at — symbolication runs
 at ingest, so the stored event keeps the frames it was processed with.
@@ -79,7 +79,8 @@ See [Reprocessing](https://docs.sentry.io/product/issues/reprocessing/).
 
 ## Verifying the artifact side
 
-`sentry-cli debug-files` can confirm what Sentry has before you re-run the app.
+`sentry debug-files check <file>` prints the UUID of a local dSYM, to compare against
+the one the event asked for before you re-run the app.
 Sentry’s issue view also lists the debug images an event needed and whether each was
 found — that list, not the build log, is the authority on whether the right UUID
 arrived.

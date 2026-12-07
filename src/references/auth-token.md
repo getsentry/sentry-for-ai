@@ -57,7 +57,7 @@ Verify presence without revealing the value:
 | Symptom | Cause |
 | --- | --- |
 | Build succeeds, no artifacts in Sentry, no error | Token unset — most plugins skip upload silently rather than failing the build |
-| `401 Unauthorized` from the plugin or `sentry-cli` | Token invalid, revoked, or from a different org |
+| `401 Unauthorized` from the plugin or the `sentry` CLI | Token invalid, revoked, or from a different org |
 | `403 Forbidden` on upload | Token lacks the release/upload permission, or names a project outside its scope |
 | Works locally, not in CI | Token is in a local env file that CI doesn’t have; add it to CI secrets |
 | Works in CI for one branch only | Secret is scoped to an environment or protected branch |
@@ -66,6 +66,6 @@ Verify presence without revealing the value:
 
 A silent skip is worse than a red build, because it ships unreadable traces.
 Where the tool supports it, fail the build when upload fails (JS bundler plugins expose
-an errorHandler hook; `sentry-cli` exits non-zero on its own).
+an errorHandler hook; the `sentry` CLI exits non-zero on its own).
 At minimum, have CI print whether the token was set, so a missing secret is visible in
 the log.
