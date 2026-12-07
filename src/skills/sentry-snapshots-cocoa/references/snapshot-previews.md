@@ -5,7 +5,7 @@ and needs SnapshotPreviews-specific metadata, rendering preferences, selective
 rendering, or troubleshooting.
 
 Wizard setup, target disambiguation, and manual fallback live in `wizard-setup.md`.
-Shared upload guidance for `sentry-cli`, Fastlane, manifests, and CI lives in
+Shared upload guidance for the `sentry` CLI, Fastlane, manifests, and CI lives in
 `snapshots.md`.
 
 ## Metadata and Rendering Preferences
@@ -83,7 +83,7 @@ Before writing workflows:
 
 - Verify current runner image, Xcode path, SDKs, and simulator names from existing CI or
   current runner docs.
-- Use `fetch-depth: 0` so `sentry-cli` can resolve base/head commits.
+- Use `fetch-depth: 0` so `sentry` can resolve base/head commits.
 - Prefer existing Fastlane upload lanes when present; upload configuration lives in
   `snapshots.md`.
 

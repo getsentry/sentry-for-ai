@@ -88,12 +88,12 @@ jobs:
           find "${SNAPSHOT_OUTPUT_DIR}" -type f | sort
           echo "Total PNG images: $(find "${SNAPSHOT_OUTPUT_DIR}" -type f -name '*.png' | wc -l | tr -d ' ')"
 
-      - name: Install sentry-cli
-        run: brew install getsentry/tools/sentry-cli
+      - name: Install the Sentry CLI
+        run: brew install getsentry/tools/sentry
 
       - name: Upload snapshots to Sentry
         run: |
-          sentry-cli snapshots upload "${SNAPSHOT_OUTPUT_DIR}" \
+          sentry snapshots upload "${SNAPSHOT_OUTPUT_DIR}" \
             --org "${SENTRY_ORG}" \
             --project "${SENTRY_PROJECT}" \
             --app-id "${SENTRY_APP_ID}"

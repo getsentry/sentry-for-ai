@@ -42,14 +42,14 @@ Two options worth setting deliberately:
 - **Widen the upload** (Next.js `widenClientFileUpload: true`) — uploads more client
   files, which fixes frames that otherwise land in framework-internal chunks.
 
-## Path B — `sentry-cli` (CI, custom builds, plain Node)
+## Path B — the `sentry` CLI (CI, custom builds, plain Node)
 
 When there’s no supported bundler or the build is bespoke.
 Two steps, in order — inject first, then upload:
 
 ```bash
-sentry-cli sourcemaps inject ./dist
-sentry-cli sourcemaps upload ./dist
+sentry sourcemap inject ./dist
+sentry sourcemap upload ./dist
 ```
 
 `inject` writes the Debug IDs; `upload` sends the files.
@@ -60,7 +60,7 @@ Wire both into the build script so they can’t drift apart:
 ```json
 {
   "scripts": {
-    "build": "tsc && sentry-cli sourcemaps inject ./dist && sentry-cli sourcemaps upload ./dist"
+    "build": "tsc && sentry sourcemap inject ./dist && sentry sourcemap upload ./dist"
   }
 }
 ```
@@ -87,7 +87,7 @@ readable and no upload is needed — confirm that before adding a build step nob
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | Nothing uploaded, build green | Maps not emitted, or token unset | Enable `sourcemap` in the bundler; see `../auth-token.md` |
-| Uploaded, frames still minified | Upload ran without `inject`, so no Debug IDs | Add `sourcemaps inject` before `upload` |
+| Uploaded, frames still minified | Upload ran without `inject`, so no Debug IDs | Add `sourcemap inject` before `upload` |
 | Only *some* frames readable | Partial upload — a chunk or the framework’s own bundle wasn’t included | Widen the upload path / `widenClientFileUpload` |
 | Was fine, broke after a deploy | Upload happens after deploy, or a build cache reused stale maps | Move upload into the build, before deploy |
 | `.map` files served to users | Maps emitted with `sourceMappingURL` and not deleted | Use `hidden` maps + delete-after-upload |

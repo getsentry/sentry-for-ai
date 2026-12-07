@@ -43,7 +43,7 @@ this** — hand it to the user explicitly rather than leaving it implied:
 2. Configure/install it, granting access to the relevant org.
 3. **Add the repository** for this project.
 
-Then `sentry-cli repos list` confirms it from the terminal, and the repo name it prints
+Then `sentry repo list` confirms it from the terminal, and the repo name it prints
 (`owner-name/repo-name`) is the exact string `--commit "repo@sha"` expects.
 
 ## Code mappings
@@ -79,12 +79,12 @@ One mapping per repo per project — a project fed by several repos needs severa
 
 ### In bulk, from the CLI
 
-`sentry-cli code-mappings upload` (CLI 3.3.4+) keeps mappings in version control and
-lets CI resync them as the repo layout moves.
+`sentry code-mappings upload` keeps mappings in version control and lets CI resync them
+as the repo layout moves.
 It needs an **organization token with the `org:ci` scope**:
 
 ```bash
-sentry-cli code-mappings upload ./mappings.json
+sentry code-mappings upload ./mappings.json
 ```
 
 ```json

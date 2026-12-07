@@ -60,7 +60,7 @@ Two facts worth establishing early, because they change the plan:
 | File | What it covers |
 | --- | --- |
 | [`tagging.md`](tagging.md) | Choosing the name, the naming rules, and the per-platform `release` / `environment` / `dist` options. The half that is only configuration. |
-| [`ci-pipeline.md`](ci-pipeline.md) | Creating the release in CI: the bundler-plugin path, `getsentry/action-release`, raw `sentry-cli`, mobile and Flutter. Commit association, finalize, deploys. |
+| [`ci-pipeline.md`](ci-pipeline.md) | Creating the release in CI: the bundler-plugin path, `getsentry/action-release`, the `sentry` CLI, mobile and Flutter. Commit association, finalize, deploys. |
 | [`suspect-commits.md`](suspect-commits.md) | The SCM integration, code mappings, resolve-by-commit, and auto-assignment — plus why suspect commits mostly do *not* run on release commits. |
 | [`troubleshooting.md`](troubleshooting.md) | Symptom to cause, for the failures that produce no error message. |
 

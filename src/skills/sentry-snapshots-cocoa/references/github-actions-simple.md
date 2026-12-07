@@ -24,7 +24,7 @@ Before adapting this template:
 2. Prefer the project’s existing shared scheme and single simulator destination.
 3. Keep base-branch uploads full.
    Add selective flags only for selective PR uploads.
-4. Use Fastlane instead of direct `sentry-cli` when the project already has a Sentry
+4. Use Fastlane instead of direct `sentry` when the project already has a Sentry
    Fastlane lane.
 
 ```yaml
@@ -55,7 +55,7 @@ jobs:
     runs-on: macos-26
 
     steps:
-      # On PRs, checkout builds the merge candidate; sentry-cli labels uploads from GitHub event head/base SHAs.
+      # On PRs, checkout builds the merge candidate; the Sentry CLI labels uploads from GitHub event head/base SHAs.
       - name: Checkout
         uses: actions/checkout@v6
         with:
@@ -82,12 +82,12 @@ jobs:
             -skipPackagePluginValidation \
             CODE_SIGNING_ALLOWED=NO
 
-      - name: Install sentry-cli
-        run: brew install getsentry/tools/sentry-cli
+      - name: Install the Sentry CLI
+        run: brew install getsentry/tools/sentry
 
       - name: Upload snapshots to Sentry
         run: |
-          sentry-cli snapshots upload "${SNAPSHOT_EXPORT_DIR}" \
+          sentry snapshots upload "${SNAPSHOT_EXPORT_DIR}" \
             --org "${SENTRY_ORG}" \
             --project "${SENTRY_PROJECT}" \
             --app-id "${SENTRY_APP_ID}"

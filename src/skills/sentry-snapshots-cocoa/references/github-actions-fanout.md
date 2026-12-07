@@ -41,7 +41,7 @@ env:
   SNAPSHOT_SCHEME: MyApp
   BUILD_DESTINATION: platform=iOS Simulator,name=iPhone 17 Pro Max,arch=arm64
 
-  # GitHub Actions does not inherit local sentry-cli config.
+  # GitHub Actions does not inherit local Sentry CLI config.
   # Define SENTRY_AUTH_TOKEN as a repository secret and SENTRY_ORG/SENTRY_PROJECT as repository variables.
   SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
   SENTRY_ORG: ${{ vars.SENTRY_ORG }}
@@ -53,7 +53,7 @@ jobs:
     runs-on: macos-26
 
     steps:
-      # On PRs, checkout builds the merge candidate; sentry-cli labels uploads from GitHub event head/base SHAs.
+      # On PRs, checkout builds the merge candidate; the Sentry CLI labels uploads from GitHub event head/base SHAs.
       - name: Checkout
         uses: actions/checkout@v6
         with:
@@ -127,7 +127,7 @@ jobs:
       TEST_RUNNER_SNAPSHOTS_EXPORT_DIR: ${{ github.workspace }}/snapshot-images/${{ matrix.slug }}
 
     steps:
-      # On PRs, checkout builds the merge candidate; sentry-cli labels uploads from GitHub event head/base SHAs.
+      # On PRs, checkout builds the merge candidate; the Sentry CLI labels uploads from GitHub event head/base SHAs.
       - name: Checkout
         uses: actions/checkout@v6
         with:
@@ -172,7 +172,7 @@ jobs:
     needs: generate_snapshots
 
     steps:
-      # On PRs, checkout builds the merge candidate; sentry-cli labels uploads from GitHub event head/base SHAs.
+      # On PRs, checkout builds the merge candidate; the Sentry CLI labels uploads from GitHub event head/base SHAs.
       - name: Checkout
         uses: actions/checkout@v6
         with:
@@ -189,12 +189,12 @@ jobs:
           find "${SNAPSHOT_UPLOAD_BASE_DIR}" -type f | sort
           echo "Total PNG images: $(find "${SNAPSHOT_UPLOAD_BASE_DIR}" -type f -name '*.png' | wc -l | tr -d ' ')"
 
-      - name: Install sentry-cli
-        run: brew install getsentry/tools/sentry-cli
+      - name: Install the Sentry CLI
+        run: brew install getsentry/tools/sentry
 
       - name: Upload snapshots to Sentry
         run: |
-          sentry-cli snapshots upload "${SNAPSHOT_UPLOAD_BASE_DIR}" \
+          sentry snapshots upload "${SNAPSHOT_UPLOAD_BASE_DIR}" \
             --org "${SENTRY_ORG}" \
             --project "${SENTRY_PROJECT}" \
             --app-id "${SENTRY_APP_ID}"

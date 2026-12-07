@@ -49,7 +49,7 @@ version, and required for mobile, where `package` is the bundle/package id, `ver
 
 **Commit SHA** — the full hash, e.g. `da39a3ee5e6b4b0d3255bfef95601890afd80709`. The
 right choice for continuously-deployed services with no meaningful version number.
-`sentry-cli releases propose-version` derives it for you.
+`sentry release propose-version` derives it for you.
 
 The choice has a side effect worth knowing: Sentry auto-detects whether a project is
 using semver by looking at recent releases, and **regression detection and

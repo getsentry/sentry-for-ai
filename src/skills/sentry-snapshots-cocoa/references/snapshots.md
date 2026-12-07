@@ -16,7 +16,7 @@ read `snapshot-previews.md`.
 ## Image Source Rules
 
 - Preserve the selected image source.
-- Point `sentry-cli snapshots upload` or Fastlane at the directory containing generated
+- Point `sentry snapshots upload` or Fastlane at the directory containing generated
   `.png` or `.jpg`/`.jpeg` files.
 - For existing generators, do not run the `appleSnapshots` wizard; it configures
   Sentry’s first-party SnapshotPreviews flow.
@@ -60,10 +60,10 @@ bundle exec fastlane ios upload_sentry_snapshots path:"$PWD/snapshot-images"
 Verify exact `fastlane-plugin-sentry` action parameter names against the installed
 plugin version before finalizing.
 
-## `sentry-cli` Upload Flags
+## `sentry` Upload Flags
 
 ```bash
-sentry-cli snapshots upload "$PWD/snapshot-images" \
+sentry snapshots upload "$PWD/snapshot-images" \
   --org your-org \
   --project your-ios-project \
   --app-id com.example.MyApp
@@ -80,7 +80,7 @@ sentry-cli snapshots upload "$PWD/snapshot-images" \
 
 Rules:
 
-- Auth comes from `SENTRY_AUTH_TOKEN` or `--auth-token`.
+- Auth comes from `SENTRY_AUTH_TOKEN` (the CLI has no `--auth-token` flag).
 - PR number without resolvable base SHA fails upload; pass `--base-sha` or check out
   full history.
 - Images above 40 million pixels are rejected.
@@ -107,7 +107,7 @@ Before writing workflows:
 
 - Verify current runner image, Xcode path, SDKs, and simulator names from existing CI or
   current runner docs.
-- Use `fetch-depth: 0` so `sentry-cli` can resolve base/head commits.
+- Use `fetch-depth: 0` so `sentry` can resolve base/head commits.
 - Prefer existing Fastlane upload lanes when present.
 
 ## Troubleshooting
@@ -115,7 +115,7 @@ Before writing workflows:
 | Issue | Fix |
 | --- | --- |
 | Upload says no images found | Point upload at the directory containing PNGs; hidden files/directories are skipped. |
-| Auth failure | Set `SENTRY_AUTH_TOKEN` or `--auth-token`; confirm `--org` and `--project`. |
+| Auth failure | Set `SENTRY_AUTH_TOKEN`; confirm `--org` and `--project`. |
 | PR upload needs base SHA | Check out full history or pass `--base-sha`. |
 | Manifest mismatch | Regenerate manifest and subset from same commit; merge shard manifests. |
 | Image too large | Keep images below 40M pixels; constrain snapshot layout or renderer output. |
