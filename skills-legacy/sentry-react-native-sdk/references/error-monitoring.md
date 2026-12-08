@@ -150,14 +150,15 @@ Android: [crash] → written to disk by sentry-android
 Sentry.init({
   dsn: "https://examplePublicKey@o0.ingest.sentry.io/0",
 
-  // Disable all native SDK functionality (JS layer only)
-  enableNative: false,
+  // Keep the native layer on (default). false drops native crash and error capture.
+  enableNative: true,
 
-  // Prevent native layer from capturing hard crashes
-  enableNativeCrashHandling: false,
+  // Keep native hard-crash capture on (default). Only set false if another
+  // native crash reporter conflicts with Sentry.
+  enableNativeCrashHandling: true,
 
-  // Manually initialize native SDKs yourself (advanced)
-  autoInitializeNativeSdk: false,
+  // Keep true (default). false means you initialize the native SDKs yourself (advanced).
+  autoInitializeNativeSdk: true,
 
   // Sync Android Java scope data to NDK layer (for C/C++ crash context)
   enableNdkScopeSync: true,
@@ -1208,8 +1209,8 @@ The following integrations are enabled automatically:
 ### Customizing Default Integrations
 
 ```typescript
-// Disable all defaults (rarely needed)
-Sentry.init({ defaultIntegrations: false });
+// Don't set defaultIntegrations: false. It removes ReactNativeErrorHandlers, so unhandled
+// JS errors and promise rejections are no longer captured. Only for real conflicts.
 
 // Disable console breadcrumbs only
 Sentry.init({
@@ -1348,7 +1349,7 @@ Sentry.init({
     }),
     Sentry.httpClientIntegration(),
   ],
-  defaultIntegrations: true,  // false disables all built-in integrations
+  defaultIntegrations: true,  // keep true; false turns off automatic error capture
 });
 ```
 
@@ -1410,7 +1411,7 @@ Sentry.addEventProcessor((event) => { event.extra = { foo: "bar" }; return event
 | `Sentry.wrap` not working | Confirm it wraps the **root component** registered with `AppRegistry` (not an inner component) |
 | `showFeedbackWidget()` crashes | App must be wrapped with `Sentry.wrap(App)`; ensure Fabric (new arch) requires RN ≥ 0.71 |
 | Screenshots are blank | Screenshot capture may be blocked on certain Android versions; ensure `attachScreenshot: true` |
-| `beforeSend` not filtering native crashes | `beforeSend` only filters JS-layer events; native crashes bypass it — use `enableNativeCrashHandling: false` to disable native crash capture entirely |
+| `beforeSend` not filtering native crashes | `beforeSend` only filters JS-layer events; native crashes bypass it — to filter them, set `beforeSend` in the native SDK (manual native init); keep `enableNativeCrashHandling: true` so crashes are still captured |
 | Duplicate events appearing | Check for multiple `Sentry.init()` calls; `Dedupe` integration handles sequential duplicates but not concurrent ones |
 | Too many breadcrumbs / events | Reduce `maxBreadcrumbs`; use `beforeBreadcrumb` to filter; use `sampleRate` to reduce event volume |
 | HTTP errors not captured | Add `enableCaptureFailedRequests: true` (v5.3.0+) or configure `httpClientIntegration()` |
