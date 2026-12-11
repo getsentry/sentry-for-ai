@@ -118,8 +118,8 @@ After the organization probe succeeds, update onboarding progress before
 inspecting the repository:
 
 > [!NOTE]
-> If you are sending onboarding status updates, this stage is `connect_mcp`: connect the
-> setup agent to the user’s Sentry account through MCP. Report it with
+> If you are sending onboarding status updates, this stage is `connect_agent`: connect
+> the setup agent to the user’s Sentry account through MCP. Report it with
 > `status: completed`. This stage is unskippable.
 
 > [!NOTE]
