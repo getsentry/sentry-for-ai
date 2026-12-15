@@ -58,11 +58,12 @@ Either way you come back with the DSN to use in `init`.
 > installation and initialization finish.
 > This stage is unskippable.
 
-Following the platform’s Sentry docs, install the SDK and write `init` using the DSN
-from Step 2. Take the docs’ **recommended default setup** as written — in practice
-errors and tracing.
-Don’t ask the user which signals to enable, and don’t pare it back to
-errors-only; the docs’ default `init` is the best-practice baseline for a new project.
+Install the SDK from the platform’s Sentry docs and check which version was installed.
+Verify the imports and options against that version’s exports and types.
+Use the DSN from Step 2 and the docs’ **recommended default setup** for that release
+(usually errors and tracing).
+Don’t ask the user which signals to enable, and don’t pare it back to errors-only; the
+docs’ default `init` is the best-practice baseline for a new project.
 Adjust its environment-dependent values (see [`sdk-docs.md`](sdk-docs.md)).
 
 ## Step 4 — Verify end to end
@@ -90,6 +91,12 @@ init), poll the MCP until the error appears, and **show the user what came back 
 MCP — the issue title, the error message/value, and the direct issue URL — not just the
 link**, then confirm it’s verified end to end.
 Not done until the real error is seen in Sentry.
+
+For Next.js, remove any temporary verification routes you added, then run the app’s
+production build locally.
+Check the build’s exit status before trimming its output.
+Fix setup errors and rebuild.
+If you can’t verify the build, tell the user what blocked it.
 
 ## Step 5 — Get it into production — this is the point
 

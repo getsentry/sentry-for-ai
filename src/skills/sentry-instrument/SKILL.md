@@ -190,6 +190,11 @@ arrived, surface the direct issue URL, and confirm the stack trace is readable.
 **The task isn’t done until the event is seen in Sentry** — don’t stop at “go check your
 dashboard.”
 
+For a Next.js signal change, remove any temporary verification routes you added and run
+the production build locally.
+Check its exit status, fix setup errors and rebuild.
+Report any verification you couldn’t complete.
+
 ## Step 5 — Suggest next (don’t pick for them)
 
 After the first error or a new signal is confirmed, offer concrete follow-ups without
