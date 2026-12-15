@@ -15,12 +15,12 @@ Identify the platform from project files, **tell the user what you found and con
 don’t assume from files alone — then fetch that platform’s page from the table or the
 platform list.
 
-For an existing setup, check which Sentry SDK version the app actually loads.
-Use the package manager or lockfile.
+Check which SDK version the app actually uses with the package manager or lockfile.
 A manifest can allow several versions.
-Check imports and options against that release’s exports, types and migration guide.
-Keep the installed version unless the user requests an upgrade.
-If a feature requires a newer version, explain why before changing it.
+Use the platform guide for setup and confirm the imports and options you use are
+supported by the installed package.
+Keep an existing version unless the user asks to upgrade.
+If the requested feature needs a newer release, explain why and ask before upgrading.
 
 When more than one row matches, prefer the most specific framework (Next.js over React
 or Node.js, NestJS over Node.js, Cloudflare over Node.js, React Native over React, an

@@ -183,17 +183,11 @@ Deprecated attributes are omitted.
 ## Step 4 — Verify it landed
 
 For a fresh install the spine already verified the first error.
-For an **added signal**, close the loop with
-[`references/setup-verification.md`](references/setup-verification.md): trigger the
-signal by exercising the real code path that emits it, poll the MCP to confirm it
-arrived, surface the direct issue URL, and confirm the stack trace is readable.
-**The task isn’t done until the event is seen in Sentry** — don’t stop at “go check your
-dashboard.”
-
-For a Next.js signal change, remove any temporary verification routes you added and run
-the production build locally.
-Check its exit status, fix setup errors and rebuild.
-Report any verification you couldn’t complete.
+For an **added signal**, follow
+[`references/setup-verification.md`](references/setup-verification.md).
+Exercise the code path that emits the signal, confirm that specific result via the MCP
+and show the user what arrived.
+Check the finished app before reporting success.
 
 ## Step 5 — Suggest next (don’t pick for them)
 

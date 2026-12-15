@@ -58,13 +58,13 @@ Either way you come back with the DSN to use in `init`.
 > installation and initialization finish.
 > This stage is unskippable.
 
-Install the SDK from the platform’s Sentry docs and check which version was installed.
-Verify the imports and options against that version’s exports and types.
+Follow the platform’s Sentry docs to install the SDK. Check the version you installed
+before choosing imports and options.
 Use the DSN from Step 2 and the docs’ **recommended default setup** for that release
 (usually errors and tracing).
-Don’t ask the user which signals to enable, and don’t pare it back to errors-only; the
-docs’ default `init` is the best-practice baseline for a new project.
-Adjust its environment-dependent values (see [`sdk-docs.md`](sdk-docs.md)).
+Don’t ask the user which signals to enable or pare the setup back to errors-only.
+Leave out extra options unless the task requires them.
+Adjust environment-dependent values as described in [`sdk-docs.md`](sdk-docs.md).
 
 ## Step 4 — Verify end to end
 
@@ -89,14 +89,7 @@ application, make it throw a genuine error through its actual init/code path (a
 temporary real trigger in the app is fine — never a standalone script that bypasses
 init), poll the MCP until the error appears, and **show the user what came back from the
 MCP — the issue title, the error message/value, and the direct issue URL — not just the
-link**, then confirm it’s verified end to end.
-Not done until the real error is seen in Sentry.
-
-For Next.js, remove any temporary verification routes you added, then run the app’s
-production build locally.
-Check the build’s exit status before trimming its output.
-Fix setup errors and rebuild.
-If you can’t verify the build, tell the user what blocked it.
+link**. Not done until the real error is seen in Sentry.
 
 ## Step 5 — Get it into production — this is the point
 
@@ -160,12 +153,16 @@ Also **scrutinize the verified issue**: pull it with `get_sentry_resource` and c
 frames show actual source (file, line, function), not minified or unsymbolicated noise.
 Degraded frames even locally are a strong signal production will be worse.
 
+Before reporting success, make sure the app passed the final check in
+[`setup-verification.md`](setup-verification.md) **after your last change**, including
+any changes to the build or release configuration.
+
 ## What “done” looks like
 
-The SDK is installed with sane defaults (errors + tracing), a **real error produced by
-the running app** has been confirmed in Sentry via the MCP (its title, error message,
-and issue URL surfaced to the user), **the user has been worked toward getting it into
-production** (with their consent — no deploy without it), and **production stack-trace
-quality has been addressed** (the per-platform source maps / debug symbols flagged, and
-the produced issue’s frames scrutinized).
+The finished app passes its normal checks, the SDK uses the recommended defaults, and a
+**real error produced by the running app** has been confirmed in Sentry via the MCP (its
+title, error message, and issue URL surfaced to the user), **the user has been worked
+toward getting it into production** (with their consent — no deploy without it), and
+**production stack-trace quality has been addressed** (the per-platform source maps /
+debug symbols flagged, and the produced issue’s frames scrutinized).
 A local-only setup isn’t the finish line.
