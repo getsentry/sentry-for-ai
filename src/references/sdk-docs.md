@@ -15,6 +15,13 @@ Identify the platform from project files, **tell the user what you found and con
 don’t assume from files alone — then fetch that platform’s page from the table or the
 platform list.
 
+Check which SDK version the app actually uses with the package manager or lockfile.
+A manifest can allow several versions.
+Use the platform guide for setup and confirm the imports and options you use are
+supported by the installed package.
+Keep an existing version unless the user asks to upgrade.
+If the requested feature needs a newer release, explain why and ask before upgrading.
+
 When more than one row matches, prefer the most specific framework (Next.js over React
 or Node.js, NestJS over Node.js, Cloudflare over Node.js, React Native over React, an
 agent framework such as Eve, Flue, Mastra, or Pi Durable over Node.js or Cloudflare).
