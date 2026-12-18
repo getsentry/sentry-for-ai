@@ -828,15 +828,7 @@ SentrySdk.Init(options =>
 
 ### Disabling Built-in Integrations
 
-```csharp
-SentrySdk.Init(options =>
-{
-    options.DisableAppDomainUnhandledExceptionCapture();
-    options.DisableUnobservedTaskExceptionCapture();
-    options.DisableAppDomainProcessExitFlush();
-    options.DisableRuntimeMarshalManagedExceptionCapture(); // iOS/MacCatalyst
-});
-```
+Keep the built-in integrations enabled. `DisableAppDomainUnhandledExceptionCapture()`, `DisableUnobservedTaskExceptionCapture()`, and `DisableRuntimeMarshalManagedExceptionCapture()` stop the SDK from capturing crashes and unhandled exceptions automatically, and `DisableAppDomainProcessExitFlush()` can drop events at shutdown. Only call them for a real conflict, such as another crash handler, and never in a new setup.
 
 ---
 

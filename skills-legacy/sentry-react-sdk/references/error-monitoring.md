@@ -31,21 +31,7 @@ The global handlers only catch errors that **escape** your code. These are silen
 
 ### Disabling or Customizing Automatic Capture
 
-```javascript
-Sentry.init({
-  integrations: [
-    Sentry.globalHandlersIntegration({
-      onerror: true,
-      onunhandledrejection: false,  // handle rejections manually
-    }),
-  ],
-});
-
-// Manual rejection handler:
-window.addEventListener("unhandledrejection", (event) => {
-  Sentry.captureException(event.reason);
-});
-```
+Keep `GlobalHandlers` enabled with its defaults. Turning off `onerror` or `onunhandledrejection` stops Sentry from capturing uncaught exceptions or unhandled promise rejections. Only change these for a real conflict, such as another tool that must own the global handlers, and then capture those errors yourself with `Sentry.captureException()`.
 
 ---
 

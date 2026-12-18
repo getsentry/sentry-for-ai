@@ -143,11 +143,9 @@ SentryAndroid.init(this) { options ->
 }
 ```
 
-### Disable uncaught exception handler
+### Uncaught exception handler
 
-```kotlin
-options.isEnableUncaughtExceptionHandler = false
-```
+Keep `isEnableUncaughtExceptionHandler` at its default (`true`). Setting it to `false` stops the SDK from capturing crashes from uncaught exceptions. Only change it for a real conflict with another crash reporter, and never in a new setup.
 
 ---
 

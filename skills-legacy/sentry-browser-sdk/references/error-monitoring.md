@@ -702,20 +702,12 @@ Sentry.init({
   integrations: [
     Sentry.breadcrumbsIntegration({ console: false }),
     Sentry.linkedErrorsIntegration({ limit: 10 }),
-    Sentry.globalHandlersIntegration({ onunhandledrejection: false }),
     Sentry.browserSessionIntegration({ lifecycle: "page" }),
   ],
 });
-
-// Disable ALL defaults (start from scratch)
-Sentry.init({
-  defaultIntegrations: false,
-  integrations: [
-    Sentry.globalHandlersIntegration(),
-    Sentry.linkedErrorsIntegration(),
-  ],
-});
 ```
+
+> **Don't disable all default integrations.** `defaultIntegrations: false` is rarely needed and only for real conflicts, such as another tool that installs its own global error handlers. It removes `globalHandlersIntegration`, so uncaught exceptions and unhandled promise rejections are no longer captured automatically. Never use it in a new setup or an "errors only" setup; the default setup already captures errors. To drop one integration, filter it out by name instead.
 
 ### Adding Integrations After `init()`
 

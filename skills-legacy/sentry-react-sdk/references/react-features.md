@@ -748,12 +748,6 @@ Sentry.init({
       history: true,
       xhr: true,
     }),
-
-    // Only capture unhandled exceptions; handle rejections manually
-    Sentry.globalHandlersIntegration({
-      onerror: true,
-      onunhandledrejection: false,
-    }),
   ],
 });
 ```
@@ -784,18 +778,7 @@ Common integration names to filter:
 
 ### Disabling ALL Default Integrations
 
-```typescript
-Sentry.init({
-  dsn: "___PUBLIC_DSN___",
-  defaultIntegrations: false,
-  // Build your own set from scratch:
-  integrations: [
-    Sentry.globalHandlersIntegration(),
-    Sentry.browserTracingIntegration(),
-    Sentry.dedupeIntegration(),
-  ],
-});
-```
+> **Don't disable all default integrations.** `defaultIntegrations: false` is rarely needed and only for real conflicts, such as another tool that installs its own global error handlers. It removes `globalHandlersIntegration`, so uncaught exceptions and unhandled promise rejections are no longer captured automatically. Never use it in a new setup or an "errors only" setup; the default setup already captures errors. To drop one integration, filter it out by name instead.
 
 ---
 

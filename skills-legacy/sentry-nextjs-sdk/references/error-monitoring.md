@@ -121,12 +121,12 @@ Sentry.init({
   integrations: [
     Sentry.globalHandlersIntegration({
       onerror: true,
-      onunhandledrejection: true, // set false to handle manually
+      onunhandledrejection: true, // keep true; false stops automatic capture of unhandled rejections
     }),
   ],
 });
 
-// Manual rejection handling (if onunhandledrejection: false)
+// Only needed if a conflicting tool forces onunhandledrejection: false
 window.addEventListener("unhandledrejection", (event) => {
   Sentry.captureException(event.reason);
 });

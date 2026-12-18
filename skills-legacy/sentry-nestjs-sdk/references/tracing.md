@@ -619,10 +619,9 @@ Sentry.init({
 
 // Add non-default integration:
 Sentry.addIntegration(Sentry.captureConsoleIntegration());
-
-// Disable all defaults (uncommon):
-Sentry.init({ defaultIntegrations: false });
 ```
+
+> Don't set `defaultIntegrations: false`. It removes `onUncaughtExceptionIntegration` and `onUnhandledRejectionIntegration`, so crashes and unhandled errors are no longer captured automatically. It's only for real conflicts, such as another crash handler. Filter out a single integration by name instead.
 
 ### Profiling with `@sentry/profiling-node`
 
