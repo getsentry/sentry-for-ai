@@ -11,8 +11,14 @@ When in doubt, assume a field is sensitive.
 
 1. **SDK-side (before data leaves the app)** — the strongest guarantee; data you never
    send can’t leak.
-   - `sendDefaultPii` controls whether the SDK attaches request/user PII automatically
-     (default off).
+   - An init option controls whether the SDK attaches request/user PII automatically.
+     The option and its default depend on the SDK and its major version, so check that
+     SDK’s docs. In many SDKs it is `sendDefaultPii` (default off).
+     The JavaScript SDK v11+ removed `sendDefaultPii` in favor of `dataCollection`, and
+     leaving `dataCollection` unset collects user info, cookies, headers, request and
+     response bodies, and GenAI inputs and outputs.
+     For less data there, set an explicit `dataCollection` that turns those categories
+     off.
    - `beforeSend` / `beforeSendTransaction` hooks strip, redact, or drop fields on every
      event.
 2. **Server-side (Sentry, the backstop)** — data-scrubbing rules scrub on ingest
@@ -25,10 +31,11 @@ you’ll eventually capture something you didn’t anticipate.
 ## AI/LLM attributes (`gen_ai.*`)
 
 **Prompt and completion attributes (`gen_ai.input.messages`, `gen_ai.output.messages`,
-`gen_ai.tool.call.*`, …) are not scrubbed by the default server-side rules.** Their
-capture is itself opt-in (only when PII capture is enabled), but *once captured they
-aren’t redacted* — so if you instrument an LLM app, explicitly scrub them with an
-advanced rule (`$span.data.'<attribute>'`) or disable their capture.
+`gen_ai.tool.call.*`, …) are not scrubbed by the default server-side rules.** Whether
+they are captured by default depends on the SDK (the JavaScript SDK v11+ captures them
+unless `dataCollection.genAI` turns them off), and *once captured they aren’t redacted*
+— so if you instrument an LLM app, explicitly scrub them with an advanced rule
+(`$span.data.'<attribute>'`) or disable their capture.
 
 ## Verify, don’t assume
 
