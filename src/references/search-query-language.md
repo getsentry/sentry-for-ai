@@ -45,7 +45,7 @@ custom tag), and the raw search `example error`.
   against an [RE2](https://github.com/google/re2/wiki/Syntax) pattern —
   `message://^Timeout after \d+ms//`. Negate as `!key://pattern//`. Patterns match
   anywhere unless anchored with `^`/`$`, are case sensitive unless they start with
-  `(?i)`, and are limited to 64 characters.
+  `(?i)`, and are limited to 256 characters.
   RE2 has no lookarounds or backreferences, so pair a match with a negated one instead:
   `message://Timeout// !message://retrying//`. Spaces and parentheses inside a pattern
   need no quotes; it ends at the first `//` followed by a space, `)`, or the end of the
