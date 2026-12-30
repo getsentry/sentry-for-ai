@@ -947,7 +947,7 @@ Sentry.init({
   normalizeDepth?: number;         // default: 3
 
   // Privacy
-  dataCollection?: DataCollectionOptions; // omitted => falls back to sendDefaultPii (conservative); pass an object (even {}) to enable permissive collection, then opt out per category
+  dataCollection?: DataCollectionOptions; // v11+: omitted => collects broadly (user info, cookies, headers, bodies, genAI); set categories to false to opt out. 10.x: omitted => falls back to sendDefaultPii
 
   // Filtering
   ignoreErrors?: Array<string | RegExp>;

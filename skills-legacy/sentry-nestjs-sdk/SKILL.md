@@ -509,7 +509,7 @@ For each feature: `Read ${SKILL_ROOT}/references/<feature>.md`, follow steps exa
 | `dataCollection.cookies`     | `boolean\|object`       | `true`         | Capture cookies; use `{allow: [...]}` or `{deny: [...]}` for filtering                           |
 | `dataCollection.queryParams` | `boolean\|object`       | `true`         | Capture URL query parameters; use `{allow: [...]}` or `{deny: [...]}` for filtering              |
 | `dataCollection.genAI`       | `object`                | See below      | Control AI input/output recording                                                                |
-| `sendDefaultPii`             | `boolean`               | `false`        | **Deprecated** — use `dataCollection.userInfo` instead                                           |
+| `sendDefaultPii`             | `boolean`               | `false`        | **Removed in v11** — use `dataCollection.userInfo` instead                                          |
 | `tracesSampleRate`           | `number`                | —              | Transaction sample rate; `undefined` disables tracing                                            |
 | `tracesSampler`              | `function`              | —              | Custom per-transaction sampling (overrides rate)                                                 |
 | `tracePropagationTargets`    | `Array<string\|RegExp>` | —              | URLs to propagate `sentry-trace`/`baggage` headers to                                            |

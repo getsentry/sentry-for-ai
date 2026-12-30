@@ -408,8 +408,8 @@ For each feature: read the reference file, follow its steps exactly, and verify 
 | `dsn` | `string` | — | Required. Read from `env.SENTRY_DSN` automatically if not set |
 | `tracesSampleRate` | `number` | — | 0–1; 1.0 in dev, lower in prod recommended |
 | `tracesSampler` | `function` | — | Dynamic sampling function; mutually exclusive with `tracesSampleRate` |
-| `dataCollection` | `object` | conservative unless set | Controls what data the SDK captures (`userInfo`, `httpBodies`, etc.). When omitted, falls back to `sendDefaultPii` (default `false`); passing the object — even `{}` — enables permissive defaults. See [Data Collection Reference](#data-collection-reference) |
-| `sendDefaultPii` | `boolean` | `false` | Legacy. Prefer `dataCollection` for control over captured data |
+| `dataCollection` | `object` | collects broadly unless set (v11+) | Controls what data the SDK captures (`userInfo`, `httpBodies`, etc.). In SDK v11+, `sendDefaultPii` is removed and omitting `dataCollection` collects user info, cookies, headers, request and response bodies, GenAI inputs and outputs, and database query data; set a category to `false` to opt out. In 10.x, omitting it falls back to `sendDefaultPii` (default `false`). See [Data Collection Reference](#data-collection-reference) |
+| `sendDefaultPii` | `boolean` | `false` | Removed in v11. Use `dataCollection` for control over captured data |
 | `enableLogs` | `boolean` | `false` | Enable Sentry Logs product |
 | `environment` | `string` | auto | Read from `env.SENTRY_ENVIRONMENT` if not set |
 | `release` | `string` | auto | Detected from `CF_VERSION_METADATA.id` or `SENTRY_RELEASE` |
