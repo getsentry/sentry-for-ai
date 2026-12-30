@@ -56,7 +56,6 @@ If you can’t, let the user choose: they boot it, or they tell you how and you 
 
 Keep the triggered event **identifiable** — e.g. a unique message like
 `Sentry test error <timestamp>` — so you can find exactly it in the stream.
-Remove any temporary trigger code once confirmed.
 
 ### 3. Confirm via the MCP
 
@@ -73,7 +72,9 @@ Give ingestion a moment — events usually appear within ~30s. Poll a few times 
 concluding; a transient 400 from `search_issues` is a query-rewrite artifact, not
 “nothing landed” — retry.
 
-When found, **show the user what Sentry actually captured** — don’t just hand over a
+For a log, trace or other signal, show the matching record and the fields that tie it to
+the action you triggered.
+For an error, **show the user what Sentry actually captured** — don’t just hand over a
 link. The output’s `Description` field already reads `Type: value`, so quote it with the
 `URL` before any cleanup or moving on:
 
@@ -83,7 +84,7 @@ Offer to open the issue in the user’s browser.
 Then **offer to resolve the test issue as cleanup** — share the URL and let the user
 open it before you change anything.
 
-### 4. Verify it’s *usable*
+### 4. For errors, verify the stack trace is *usable*
 
 Arrival isn’t the whole story.
 The event may have landed with **minified** frames (JavaScript) or **unsymbolicated**
@@ -99,7 +100,18 @@ Say so plainly — readable stack traces need source maps (JS) or debug symbols
 that uploading artifacts now won’t repair *this* event on its own (native events can be
 reprocessed, source maps can’t), so re-verify on a new one.
 
-### 5. Fallback
+### 5. Check the finished app
+
+Remove any temporary triggers you added, even if you couldn’t confirm delivery.
+If you changed the app or its build configuration, check the code the user will keep
+after your last edit.
+Run the project’s normal production build locally, or its usual test or startup check if
+it has no build step.
+Check the result, fix any failures you introduced and rerun the check.
+If a fix changes instrumentation, repeat verification and cleanup before the final
+check. Report what you verified and what you couldn’t check.
+
+### If the signal never arrived
 
 If nothing lands within ~2 minutes of polling:
 
@@ -113,6 +125,6 @@ If nothing lands within ~2 minutes of polling:
 
 ## What “done” looks like
 
-The triggered signal has been observed in Sentry via the MCP, the user has been shown
-its title, error message, and direct URL, and (for stack traces) the frames are
-confirmed readable.
+You confirmed the specific signal via the MCP and showed the user what arrived.
+For an error, include the message and issue URL and check that the stack is readable.
+Any changes you made pass the project’s check.
